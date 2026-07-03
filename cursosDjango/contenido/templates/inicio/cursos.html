@@ -1,0 +1,65 @@
+{% extends "inicio/encabezado.html" %}
+{% load static %}
+
+{% block titulo %} Cursos {% endblock %}
+
+{% block nombre_pagina %} Cursos {% endblock %}
+
+{% block ruta_imagen %}
+<img src="{% static 'inicio/images/cursos_azul.png' %}">
+{% endblock %}
+
+
+{% block encabezado_pagina %}
+<!--Encabezdo -->
+	<div class="page-header">
+		<div class="page-title">
+			<h3>Cursos
+		    <small>Ingresa tu información</small></h3>
+		</div>
+	</div>
+<!-- /Encabezado-->
+{% endblock %}
+
+{% block contenido %}
+ <div class="list-group">
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">1</span>
+                Introducción a Python y Sintaxis Básica
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">2</span>
+                Estructuras de Control y Funciones
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">3</span>
+                Programación Orientada a Objetos
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">4</span>
+                Primeros Pasos con Django y Entornos Virtuales
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">5</span>
+                Rutas y Vistas (URLs y Views)
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">6</span>
+                Modelos y Bases de Datos (ORM)
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">7</span>
+                Plantillas Dinámicas (Templates)
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">8</span>
+                Formularios y Validación de Datos
+            </div>
+            <div class="list-group-item d-flex align-items-center gap-3">
+                <span class="badge bg-dark rounded-pill">9</span>
+                Autenticación de Usuarios y Seguridad
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

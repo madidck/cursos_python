@@ -1,0 +1,57 @@
+{% extends "inicio/encabezado.html" %}
+{% load static %}
+
+{% block titulo %} Registros {% endblock %}
+{% block nombre_pagina %} Registros {% endblock %}
+
+{% block ruta_imagen %}
+<img src="{% static 'inicio/images/registrar.png' %}">
+{% endblock %}
+
+{% block encabezado_pagina %}
+<div class="page-header">
+    <div class="page-title">
+        <h3>Lista de Registros
+        <small>Consulta de registros desde la base de datos</small></h3>
+    </div>
+</div>
+{% endblock %}
+
+{% block contenido %}
+<div class="panel panel-default">
+    <div class="panel-body">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Convocatoria</th>
+                    <th>Instructor</th>
+                    <th>Nivel</th>
+                    <th>Cupo</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for curso in cursos %}
+                <tr>
+                    <td class="text-center">
+                        {% if curso.imagen %}
+                            <img src="{{ curso.imagen.url }}" alt="{{ curso.titulo }}" class="img-media" style="width: 50px; height: 50px; border-radius: 50%;">
+                        {% endif %}
+                    </td>
+                    <td class="text-semibold">{{ curso.titulo }}</td>
+                    <td class="muted">{{ curso.instructor }}</td>
+                    <td class="muted">{{ curso.nivel }}</td>
+                    <td class="muted">{{ curso.cupo_maximo }}</td>
+                    <td class="muted">${{ curso.precio }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No hay convocatorias registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
